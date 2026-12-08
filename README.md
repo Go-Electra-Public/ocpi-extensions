@@ -16,7 +16,7 @@ adds a custom module, enabled per connection by agreement.
 
 | Extension | Status | Versions | Spec |
 | --- | --- | --- | --- |
-| End-user pricing display | Draft, under review | OCPI 2.1.1, 2.2.1, 2.3.0 | [`extensions/end-user-pricing`](extensions/end-user-pricing) |
+| End-user pricing display | Implemented, feedback welcome | OCPI 2.1.1, 2.2.1, 2.3.0 | [`extensions/end-user-pricing`](extensions/end-user-pricing) |
 
 ## How these specs are written
 
@@ -49,8 +49,8 @@ counterpart.
 
 Feedback from implementers is the point of publishing these. Open an issue with the OCPI
 version you target, the message or endpoint involved, and what is ambiguous or unimplementable.
-Specs are drafts until validated; each document gets a changelog from its first validated
-version (v1.0).
+A spec is a draft until Electra has implemented it; each document gets a changelog from its
+first validated version (v1.0).
 
 ## License
 

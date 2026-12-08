@@ -7,7 +7,7 @@
 
 | | |
 | --- | --- |
-| Status | Draft, under review, not ready for implementation |
+| Status | Implemented by Electra. Feedback welcome |
 | OCPI versions | [2.1.1](ocpi-2.1.1.md) · [2.2.1](ocpi-2.2.1.md) · [2.3.0](ocpi-2.3.0.md) |
 | EV Roaming Foundation proposal | [`evrf-proposal.asciidoc`](evrf-proposal.asciidoc) (OCPI 2.3.0, EVRF extension template) |
 | Direction | CPO → eMSP requests; eMSP answers (the eMSP is the **sender** of the data) |
@@ -161,6 +161,13 @@ will be covered once it is released.
 AFIR price transparency obligations bear on the CPO's own ad-hoc price, which the CPO displays
 independently of this extension. Prices and costs shown through this extension are presented as
 the eMSP's indicative price and remain the eMSP's responsibility.
+
+## Feedback
+
+This extension is implemented and running at Electra. We welcome feedback from other
+implementers, in particular on anything ambiguous or hard to implement on the eMSP side.
+
+Open an issue on this repository, or contact your Electra roaming counterpart.
 
 ## Where to start
 
