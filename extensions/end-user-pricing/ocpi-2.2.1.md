@@ -1,6 +1,6 @@
 # End-user pricing display — OCPI 2.2.1
 
-**Status:** Draft, under review, not ready for implementation
+**Status:** Implemented by Electra. Feedback welcome
 **Applies to:** OCPI 2.2.1 (and 2.2) connections
 **Roles:** the eMSP is the **sender** of the module, the CPO the **receiver**
 **Other versions:** [OCPI 2.1.1](ocpi-2.1.1.md)
