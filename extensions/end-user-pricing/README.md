@@ -43,27 +43,21 @@ driver decides whether to plug in, the second is actively misleading.
 
 This extension closes that gap with one small module on the eMSP side.
 
-### Why pull rather than fields in existing responses
+### Why a dedicated pull module
 
-An earlier draft carried the tariff in the `AuthorizationInfo` returned to
-`POST /tokens/{token_uid}/authorize`, and the running cost in the `data` of the
-`PUT`/`PATCH /sessions` response. Review with the eMSP side showed that this couples two
-concerns that are separate in an eMSP architecture: **authorizing** a token and **pricing** it
-for the driver are different services with different latencies, and the same is true of
-**ingesting** a session update and **pricing** the session. Answering an authorization or a
-session push with pricing data forces the eMSP to compute a price synchronously inside a flow
-that must stay fast.
+Authorizing a token and pricing it for the driver are different services with different
+latencies. So are ingesting a session update and pricing the session. Putting pricing data in
+the `authorize` or session-push responses would force the eMSP to compute a price synchronously
+inside a flow that must stay fast.
 
-The pull model decouples them:
+A dedicated module decouples them:
 
 - The eMSP answers `authorize` and `sessions` exactly as today. Nothing about existing flows
   changes, on either side.
 - Pricing runs in its own request with its own latency budget, and can be served from whatever
   state the eMSP has already computed.
-
-It also removes the earlier draft's biggest functional gap: tokens whitelisted `ALWAYS` or
-`ALLOWED_OFFLINE`, and remote starts, produce no `authorize` call, so that draft had no way to
-show them a tariff before plug-in. With a dedicated endpoint the CPO asks whenever it needs.
+- Tokens whitelisted `ALWAYS` or `ALLOWED_OFFLINE`, and remote starts, produce no `authorize`
+  call. With a dedicated endpoint the CPO can still ask for their tariff whenever it needs.
 
 The cost is one more module for the eMSP to host under its existing OCPI credentials, and
 roughly one additional request per session update from the CPO.

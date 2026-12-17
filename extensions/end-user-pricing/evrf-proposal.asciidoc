@@ -21,8 +21,6 @@ So the screen shows either nothing, or the CPO's ad-hoc price, which is not what
 
 This extension closes that gap with one small module hosted by the eMSP. The CPO asks for the driver's tariff when a token is presented, and for the driver's running cost after each session update. Existing OCPI messages are not modified.
 
-An earlier draft carried these values in the `authorize` and session-push responses. Review with eMSPs showed that authorizing a token and pricing it for the driver are separate services with different latencies, as are ingesting a session update and pricing the session. A dedicated pull endpoint keeps pricing out of those paths, and also covers whitelisted tokens and remote starts, which produce no `authorize` call.
-
 == Domain
 
 === Use Cases
