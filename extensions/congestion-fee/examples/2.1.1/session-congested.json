@@ -1,0 +1,51 @@
+{
+  "id": "TG322269002705-0-1694389082",
+  "start_datetime": "2026-07-21T08:00:00Z",
+  "kwh": 30.0,
+  "currency": "EUR",
+  "status": "CONGESTED",
+  "charging_periods": [
+    {
+      "start_date_time": "2026-07-21T08:00:00Z",
+      "dimensions": [
+        {
+          "type": "ENERGY",
+          "volume": 30.0
+        },
+        {
+          "type": "TIME",
+          "volume": 0.3333
+        }
+      ]
+    },
+    {
+      "start_date_time": "2026-07-21T08:20:00Z",
+      "dimensions": [
+        {
+          "type": "TIME",
+          "volume": 0.0833
+        },
+        {
+          "type": "CONGESTION_TIME",
+          "volume": 0.0833
+        }
+      ]
+    },
+    {
+      "start_date_time": "2026-07-21T08:25:00Z",
+      "dimensions": [
+        {
+          "type": "TIME",
+          "volume": 0.1667
+        },
+        {
+          "type": "CONGESTION_TIME",
+          "volume": 0.1667
+        }
+      ]
+    }
+  ],
+  "last_updated": "2026-07-21T08:35:00Z",
+  "auth_id": "FR-CMP-C00004QZC",
+  "auth_method": "AUTH_REQUEST"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "TG322269002705-0-1694389082",
+  "start_date_time": "2026-07-21T08:00:00Z",
+  "currency": "EUR",
+  "charging_periods": [
+    {
+      "start_date_time": "2026-07-21T08:00:00Z",
+      "dimensions": [
+        {
+          "type": "ENERGY",
+          "volume": 45.0
+        },
+        {
+          "type": "TIME",
+          "volume": 0.3333
+        }
+      ]
+    },
+    {
+      "start_date_time": "2026-07-21T08:20:00Z",
+      "dimensions": [
+        {
+          "type": "TIME",
+          "volume": 0.0833
+        },
+        {
+          "type": "CONGESTION_TIME",
+          "volume": 0.0833
+        }
+      ]
+    },
+    {
+      "start_date_time": "2026-07-21T08:25:00Z",
+      "dimensions": [
+        {
+          "type": "TIME",
+          "volume": 0.25
+        },
+        {
+          "type": "CONGESTION_TIME",
+          "volume": 0.4167
+        },
+        {
+          "type": "PARKING_TIME",
+          "volume": 0.1667
+        }
+      ]
+    }
+  ],
+  "total_congestion_time": 0.5,
+  "total_energy": 45.0,
+  "total_time": 0.8333,
+  "total_parking_time": 0.1667,
+  "total_cost": 23.15,
+  "last_updated": "2026-07-21T08:50:00Z",
+  "auth_id": "FR-CMP-C00004QZC"
+}

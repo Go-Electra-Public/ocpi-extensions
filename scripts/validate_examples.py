@@ -2,10 +2,9 @@
 """Validate every example payload against its extension JSON Schema.
 
 Examples are non-normative, but a broken example is worse than no example, so CI
-checks them. Each example is a full OCPI response envelope whose `data` is
-validated; the schema is picked by filename prefix: `tariffs-*` against
-end-user-tariffs.schema.json, `session-cost-*` against
-end-user-session-cost.schema.json.
+checks them. The schema is picked by extension and filename prefix (see MAPPINGS).
+Examples that are OCPI response envelopes have their `data` validated; examples
+that are plain OCPI objects are validated as-is.
 
 Usage: python3 scripts/validate_examples.py
 """
@@ -35,19 +34,34 @@ def registry_for(schema_dir: Path) -> Registry:
     return registry
 
 
-def schema_for(example: Path) -> str | None:
-    name = example.name
-    if name.startswith("tariffs-"):
-        return "end-user-tariffs.schema.json"
-    if name.startswith("session-cost-"):
-        return "end-user-session-cost.schema.json"
+# Per extension: filename prefix -> (schema file, whether the example is a full
+# OCPI response envelope whose `data` is validated). Longest prefix wins.
+MAPPINGS = {
+    "end-user-pricing": {
+        "tariffs-": ("end-user-tariffs.schema.json", True),
+        "session-cost-": ("end-user-session-cost.schema.json", True),
+    },
+    "congestion-fee": {
+        "tariff-": ("tariff.schema.json", False),
+        "session-": ("session.schema.json", False),
+        "cdr-": ("cdr.schema.json", False),
+    },
+}
+
+
+def schema_for(example: Path, extension: str) -> tuple[str, bool] | None:
+    mapping = MAPPINGS.get(extension, {})
+    for prefix in sorted(mapping, key=len, reverse=True):
+        if example.name.startswith(prefix):
+            return mapping[prefix]
     return None
 
 
-def validate(example: Path, schema_dir: Path) -> list[str]:
-    schema_name = schema_for(example)
-    if schema_name is None:
+def validate(example: Path, schema_dir: Path, extension: str) -> list[str]:
+    mapped = schema_for(example, extension)
+    if mapped is None:
         return [f"no schema mapping for {example.name}"]
+    schema_name, enveloped = mapped
 
     schema_path = schema_dir / schema_name
     payload = json.loads(example.read_text())
@@ -56,7 +70,7 @@ def validate(example: Path, schema_dir: Path) -> list[str]:
         json.loads(schema_path.read_text()), registry=registry
     )
 
-    target = payload["data"]
+    target = payload["data"] if enveloped else payload
 
     return [
         f"{'/'.join(str(p) for p in error.absolute_path) or '<root>'}: {error.message}"
@@ -78,7 +92,7 @@ def main() -> int:
 
         for example in sorted(examples_dir.glob("*.json")):
             checked += 1
-            errors = validate(example, schema_dir)
+            errors = validate(example, schema_dir, examples_dir.parent.parent.name)
             rel = example.relative_to(ROOT)
             if errors:
                 failures += 1
