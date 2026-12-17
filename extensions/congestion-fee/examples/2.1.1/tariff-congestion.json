@@ -1,0 +1,41 @@
+{
+  "id": "c588d9e9-c0c5-4894-9a6d-ed61c873e24a",
+  "currency": "EUR",
+  "tariff_alt_text": [
+    {
+      "language": "en",
+      "text": "A congestion fee applies at busy sites once your vehicle reaches 80%. The first few minutes are free."
+    }
+  ],
+  "elements": [
+    {
+      "price_components": [
+        {
+          "type": "CONGESTION_TIME",
+          "price": 0,
+          "step_size": 60
+        }
+      ],
+      "restrictions": {
+        "min_duration": 0,
+        "max_duration": 300,
+        "min_vehicle_soc": 80
+      }
+    },
+    {
+      "price_components": [
+        {
+          "type": "CONGESTION_TIME",
+          "price": 24,
+          "step_size": 60
+        }
+      ],
+      "restrictions": {
+        "min_duration": 300,
+        "max_duration": 7800,
+        "min_vehicle_soc": 80
+      }
+    }
+  ],
+  "last_updated": "2026-07-21T07:00:00Z"
+}
