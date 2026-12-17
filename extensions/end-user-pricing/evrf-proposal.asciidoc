@@ -73,6 +73,16 @@ Two amounts exist in a roaming session and they are unrelated:
 
 The end-user cost is informational. It creates no settlement obligation and does not affect the CDR. The tariff returned by this extension is the eMSP's contract price and is distinct from the CPO's ad-hoc (`AD_HOC_PAYMENT`) tariff, which remains the CPO's regulated ad-hoc price.
 
+=== Security and Privacy Concerns
+
+==== Security Concerns
+
+This extension adds no authentication mechanism. The new module is served by the eMSP under the existing OCPI credentials, with the same security model as the rest of OCPI.
+
+==== Privacy Concerns
+
+A session cost is linked to a token, and so to a driver. The eMSP returns it only to the CPO that presented the token or pushed the session, and the CPO uses it only to display the price for that session. Neither side needs to store it beyond the session.
+
 == Use of the extension
 
 === Use of the extension in OCPI 3.0
