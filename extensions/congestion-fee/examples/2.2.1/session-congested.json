@@ -1,0 +1,63 @@
+{
+  "country_code": "FR",
+  "party_id": "ABC",
+  "id": "TG322269002705-0-1694389082",
+  "start_datetime": "2026-07-21T08:00:00Z",
+  "kwh": 30.0,
+  "currency": "EUR",
+  "status": "CONGESTED",
+  "charging_periods": [
+    {
+      "start_date_time": "2026-07-21T08:00:00Z",
+      "dimensions": [
+        {
+          "type": "ENERGY",
+          "volume": 30.0
+        },
+        {
+          "type": "TIME",
+          "volume": 0.3333
+        }
+      ],
+      "tariff_id": "c588d9e9-c0c5-4894-9a6d-ed61c873e24a"
+    },
+    {
+      "start_date_time": "2026-07-21T08:20:00Z",
+      "dimensions": [
+        {
+          "type": "TIME",
+          "volume": 0.0833
+        },
+        {
+          "type": "CONGESTION_TIME",
+          "volume": 0.0833
+        }
+      ],
+      "tariff_id": "c588d9e9-c0c5-4894-9a6d-ed61c873e24a"
+    },
+    {
+      "start_date_time": "2026-07-21T08:25:00Z",
+      "dimensions": [
+        {
+          "type": "TIME",
+          "volume": 0.1667
+        },
+        {
+          "type": "CONGESTION_TIME",
+          "volume": 0.1667
+        }
+      ],
+      "tariff_id": "c588d9e9-c0c5-4894-9a6d-ed61c873e24a"
+    }
+  ],
+  "last_updated": "2026-07-21T08:35:00Z",
+  "auth_method": "AUTH_REQUEST",
+  "cdr_token": {
+    "uid": "12345678",
+    "type": "RFID",
+    "contract_id": "FR-CMP-C00004QZC"
+  },
+  "location_id": "LOC001",
+  "evse_uid": "3256",
+  "connector_id": "1"
+}

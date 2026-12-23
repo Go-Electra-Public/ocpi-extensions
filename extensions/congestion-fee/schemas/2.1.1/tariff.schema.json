@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Go-Electra-Public/ocpi-extensions/main/extensions/congestion-fee/schemas/2.1.1/tariff.schema.json",
+  "title": "OCPI 2.1.1 Tariff with CONGESTION_TIME",
+  "description": "Standard OCPI Tariff, extended with the CONGESTION_TIME price component and the min_vehicle_soc restriction (spec §3). Only the members the extension relies on are constrained.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{3}$"
+    },
+    "tariff_alt_text": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "language",
+          "text"
+        ]
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tariffElement"
+      }
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "id",
+    "currency",
+    "elements",
+    "last_updated"
+  ],
+  "$defs": {
+    "tariffElement": {
+      "type": "object",
+      "properties": {
+        "price_components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/priceComponent"
+          }
+        },
+        "restrictions": {
+          "$ref": "#/$defs/tariffRestrictions"
+        }
+      },
+      "required": [
+        "price_components"
+      ]
+    },
+    "priceComponent": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ENERGY",
+            "FLAT",
+            "PARKING_TIME",
+            "TIME",
+            "CONGESTION_TIME"
+          ],
+          "description": "TariffDimensionType plus the extension value CONGESTION_TIME (price per hour)."
+        },
+        "price": {
+          "type": "number",
+          "minimum": 0
+        },
+        "step_size": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Seconds for CONGESTION_TIME."
+        }
+      },
+      "required": [
+        "type",
+        "price",
+        "step_size"
+      ]
+    },
+    "tariffRestrictions": {
+      "type": "object",
+      "description": "Standard OCPI 2.1.1 TariffRestrictions plus min_vehicle_soc. On a CONGESTION_TIME element, min_duration/max_duration count from the start of the congestion window (spec §3.3).",
+      "properties": {
+        "min_vehicle_soc": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Extension. Minimum vehicle state of charge, in percent, from which the congestion fee applies."
+        },
+        "min_duration": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_duration": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_time": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "end_time": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "min_kwh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_kwh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_power": {
+          "type": "number",
+          "minimum": 0
+        },
+        "day_of_week": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY",
+              "SATURDAY",
+              "SUNDAY"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

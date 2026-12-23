@@ -17,6 +17,7 @@ adds a custom module, enabled per connection by agreement.
 | Extension | Status | Versions | Spec |
 | --- | --- | --- | --- |
 | End-user pricing display | Implemented, feedback welcome | OCPI 2.1.1, 2.2.1, 2.3.0 | [`extensions/end-user-pricing`](extensions/end-user-pricing) |
+| Congestion fee (overstay) | Draft | OCPI 2.1.1, 2.2.1 | [`extensions/congestion-fee`](extensions/congestion-fee) |
 
 ## How these specs are written
 
