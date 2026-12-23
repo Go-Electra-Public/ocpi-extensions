@@ -98,7 +98,6 @@ below. An eMSP that implements both MUST NOT assume the same behaviour.
 | `min_congestion_threshold` restriction | Site congestion % above which the fee applies | Not defined. The CPO computes congestion and exposes it as a binary |
 | `CONGESTION_TIME` in session and CDR `charging_periods` | Not described | Dedicated periods (grace, paid, past cap) |
 | `total_congestion_time` | Not defined | Defined; the eMSP settles from it |
-| VAT-inclusive CDR total | `total_cost_incl_vat` | Not defined; 2.1.1 amounts keep their standard meaning |
 | Cap | None in the example | `max_duration` of the paid element |
 
 ### Security and privacy concerns
